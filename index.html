@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CL*B — Social, but yours.</title>
+<style>
+:root{--bg:#0c0c0e;--panel:#151517;--panel2:#1b1b1e;--line:#29292e;--text:#f7f7f8;--muted:#96969f;--accent:#9b7cff;--accent2:#d66cff;--good:#63e6a5}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(700px 420px at 70% -10%,#2a2048 0%,transparent 65%),var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr) 300px}
+.sidebar{position:sticky;top:0;height:100vh;padding:20px 14px;border-right:1px solid #222227;background:#0e0e10e8;backdrop-filter:blur(20px);z-index:10}.logo{font-size:24px;font-weight:900;letter-spacing:.08em;padding:7px 11px 24px}.logo b{color:var(--accent)}
+.me{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:15px;background:#151518;margin-bottom:16px}.avatar{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#9b7cff,#292038);font-weight:900;overflow:hidden}.avatar img,.bigAvatar img{width:100%;height:100%;object-fit:cover}.me small{display:block;color:var(--muted)}
+.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;text-align:left;color:#aaaab2;padding:11px 12px;border-radius:11px}.nav button:hover,.nav button.active{background:#242429;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--accent)}.sideTitle{margin:24px 10px 7px;color:#686870;font-size:10px;text-transform:uppercase;letter-spacing:.13em}.club{padding:9px 10px;color:#aaaab2;border-radius:10px}.club:hover{background:#1b1b1f}.club i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px}
+#sidebarPost{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;box-shadow:0 8px 24px #7656df2c}#sidebarPost:hover{filter:brightness(1.08)}
+.main{min-width:0}.topbar{height:68px;position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 26px;border-bottom:1px solid #222227;background:#0f0f11dd;backdrop-filter:blur(18px)}.search{width:min(480px,52vw);background:#19191c;border:1px solid #29292e;border-radius:11px;padding:10px 13px;outline:none}.search:focus{border-color:#5e4b9d}.topActions{display:flex;gap:7px}.btn{border:1px solid var(--line);background:#19191c;padding:9px 12px;border-radius:10px}.btn:hover{background:#25252a}.primary{border:0;background:linear-gradient(135deg,var(--accent),var(--accent2));padding:10px 15px;border-radius:10px;font-weight:800;box-shadow:0 8px 24px #7656df2c}
+.content{max-width:1000px;margin:auto;padding:26px}.hide{display:none!important}.card{background:#151517;border:1px solid #29292e;border-radius:18px;padding:18px}.hero{overflow:hidden;background:#151517;border:1px solid #2b2b31;border-radius:22px}.banner{height:210px;position:relative;background:radial-gradient(circle at 20% 10%,#c08cff 0,#6a45b7 27%,#20132f 65%,#101012 100%);background-size:cover;background-position:center}.banner:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#151517 100%)}.profileHead{display:flex;align-items:flex-end;gap:17px;padding:0 23px;margin-top:-57px;position:relative;z-index:2}.bigAvatar{width:108px;height:108px;flex:none;border:5px solid #151517;border-radius:27px;background:linear-gradient(145deg,#f2c9b0,#6350a9);display:grid;place-items:center;font-size:34px;font-weight:900;overflow:hidden}.profileInfo{flex:1;padding-bottom:5px}.profileInfo h1{font-size:27px;margin:0}.handle{color:var(--muted)}.profileActions{display:flex;gap:7px;padding-bottom:5px}.bio{padding:13px 23px 22px;color:#c7c7ce;max-width:780px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.tag{font-size:12px;padding:5px 9px;border-radius:8px;background:#27222e;color:#cabdff;border:1px solid #3d3453}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:16px}.card h2,.card h3{margin:0 0 12px}.post{display:flex;gap:11px;padding:14px 0;border-top:1px solid #29292e}.post:first-of-type{border-top:0;padding-top:0}.mini{width:38px;height:38px;flex:none;border-radius:12px;background:linear-gradient(145deg,#6d59bd,#29202e);display:grid;place-items:center;font-weight:850;overflow:hidden}.mini img{width:100%;height:100%;object-fit:cover}.post p{color:#c8c8cf;margin:4px 0}.postMedia{width:100%;max-height:420px;object-fit:cover;border-radius:14px;margin-top:9px;background:#242429}.widgetGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.widget{background:#1c1c20;border:1px solid #2a2a30;border-radius:13px;padding:13px;min-height:86px}.widget b{display:block;font-size:18px;margin-top:5px}.widget .muted{font-size:12px}.bar{height:6px;background:#2b2b31;border-radius:8px;overflow:hidden;margin-top:9px}.bar i{display:block;width:74%;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.right{border-left:1px solid #222227;background:#101012;padding:20px 15px}.right h3{margin:8px 4px 12px}.notice{background:#17171a;border:1px solid #29292e;border-radius:15px;padding:13px;margin-bottom:9px}.notice p{color:#c4c4ca}.online{width:7px;height:7px;border-radius:50%;background:var(--good);display:inline-block}
+.empty{padding:40px 10px;text-align:center;color:var(--muted)}.empty strong{display:block;color:#fff;font-size:18px;margin-bottom:6px}
+
+/* composer */
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal.open{display:flex}.modalBox{width:min(760px,100%);max-height:92vh;overflow:auto;background:#151517;border:1px solid #37373e;border-radius:22px;box-shadow:0 35px 110px #000; padding:20px}.modalHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modalHead h2{margin:0}.close{border:0;background:#242429;border-radius:10px;width:35px;height:35px}.typeTabs{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;background:#101012;border:1px solid #29292e;border-radius:12px;padding:4px}.typeTabs button{border:0;background:transparent;padding:9px 5px;color:#898990;border-radius:8px}.typeTabs button.active{background:#303036;color:#fff}.composeArea{margin-top:14px}.composeArea textarea,.composeArea input,.composeArea select{width:100%;background:#101012;border:1px solid #303038;border-radius:11px;padding:12px;outline:none}.composeArea textarea{min-height:150px;resize:vertical}.composeArea input{margin-bottom:9px}.quoteBox{font-size:20px;font-weight:650}.fileDrop{border:1px dashed #44444d;border-radius:14px;padding:28px;text-align:center;color:#aaa}.fileDrop input{margin-top:10px}.preview{max-width:100%;max-height:340px;border-radius:14px;margin-top:12px}.modalFoot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+
+/* profile studio */
+.studioGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{color:#aaa}.field input,.field textarea,.field select{background:#101012;border:1px solid #303038;border-radius:10px;padding:10px;outline:none}.field textarea{min-height:90px;resize:vertical}.uploadRow{display:flex;gap:10px;align-items:center}.uploadRow input{max-width:100%}.bannerPreview{height:130px;border-radius:13px;background-size:cover;background-position:center;border:1px solid #303038}.widgetEditor{display:grid;grid-template-columns:1fr 1fr;gap:8px}.widgetEdit{background:#1b1b1f;border:1px solid #2c2c31;padding:10px;border-radius:11px}.widgetEdit input{width:100%;margin-top:5px;background:#101012;border:1px solid #303038;border-radius:8px;padding:8px}.check{display:flex;gap:8px;align-items:center}
+
+/* bottom nav mobile */
+.mobileNav{display:none}
+.toast{position:fixed;right:20px;bottom:20px;background:#f5f5f7;color:#111;padding:11px 15px;border-radius:11px;font-weight:800;z-index:100;transform:translateY(80px);opacity:0;transition:.2s}.toast.show{transform:none;opacity:1}
+
+@media(max-width:1050px){.app{grid-template-columns:74px minmax(0,1fr)}.sidebar{padding:18px 9px}.logo{text-align:center;font-size:18px}.me{justify-content:center}.me>div{display:none}.nav button{text-align:center}.nav button span,.sideTitle,.club span{display:none}.right{display:none}}
+@media(max-width:700px){
+ body{padding-bottom:72px}.app{display:block}.sidebar{display:none}.topbar{height:61px;padding:0 13px}.search{width:100%;min-width:0}.topActions .btn:first-child{display:none}.topActions{flex:none}.content{padding:12px 11px 20px}.hero{border-radius:18px}.banner{height:160px}.profileHead{padding:0 14px;gap:11px;margin-top:-45px;align-items:flex-end;flex-wrap:wrap}.bigAvatar{width:84px;height:84px;border-radius:21px}.profileInfo{padding-bottom:3px;min-width:calc(100% - 100px)}.profileInfo h1{font-size:22px}.profileActions{width:100%;padding:0;display:grid;grid-template-columns:1fr 1fr}.profileActions button{width:100%}.bio{padding:11px 14px 17px}.grid{grid-template-columns:1fr;gap:11px}.card{padding:14px;border-radius:16px}.widgetGrid{grid-template-columns:1fr 1fr}.right{display:none}.mobileNav{display:grid;position:fixed;bottom:0;left:0;right:0;height:67px;padding:7px max(4px,env(safe-area-inset-left)) calc(7px + env(safe-area-inset-bottom));grid-template-columns:repeat(6,1fr);background:#111113ee;border-top:1px solid #29292e;backdrop-filter:blur(20px);z-index:40}.mobileNav button{border:0;background:transparent;color:#85858d;font-size:9px;padding:0 1px}.mobileNav button.active{color:#fff}.mobileNav b{display:block;font-size:17px;margin-bottom:1px}.mobileNav .make{color:#fff}.mobileNav .make b{width:34px;height:34px;margin:0 auto 1px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;box-shadow:0 6px 18px #7656df55}.modal{align-items:flex-end;padding:0}.modalBox{width:100%;max-height:94vh;border-radius:22px 22px 0 0;padding:16px}.typeTabs{grid-template-columns:repeat(3,1fr)}.typeTabs button{font-size:11px}.studioGrid{grid-template-columns:1fr}.field.full{grid-column:auto}.widgetEditor{grid-template-columns:1fr}.modalFoot{position:sticky;bottom:0;background:#151517;padding-top:10px}.modalFoot>*{flex:1}.postMedia{max-height:360px}
+}
+</style>
+
+<style id="club-v3-effects">
+*{scrollbar-width:thin;scrollbar-color:#3b354d transparent}
+html{scroll-behavior:smooth}
+body:before{content:"";position:fixed;inset:-30%;pointer-events:none;z-index:-1;background:
+radial-gradient(circle at 18% 20%,rgba(155,124,255,.08),transparent 28%),
+radial-gradient(circle at 82% 72%,rgba(214,108,255,.06),transparent 25%);
+animation:ambient 12s ease-in-out infinite alternate}
+@keyframes ambient{from{transform:translate3d(-1%,0,0) scale(1)}to{transform:translate3d(1%,1%,0) scale(1.03)}}
+.card,.hero,.notice,.widget,.club,.me{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.card:hover,.notice:hover{border-color:#3b3747;box-shadow:0 12px 35px rgba(0,0,0,.16)}
+.widget:hover{transform:translateY(-2px);border-color:#4a405e}
+.btn,.primary,.nav button,.mobileNav button,.club{transition:transform .16s ease,filter .16s ease,background .16s ease}
+.btn:hover,.primary:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn:active,.primary:active{transform:scale(.97)}
+.primary{position:relative;overflow:hidden}
+.primary:after{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transition:transform .5s}
+.primary:hover:after{transform:translateX(110%)}
+.banner{transition:background-image .4s ease,filter .4s ease}
+.banner:hover{filter:saturate(1.08)}
+.bigAvatar{transition:transform .25s ease,box-shadow .25s ease}
+.bigAvatar:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 15px 35px rgba(0,0,0,.3)}
+.post{animation:postIn .35s ease both}
+@keyframes postIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.modal.open .modalBox{animation:sheetIn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
+.toast.show{animation:toastPop .3s ease}
+@keyframes toastPop{0%{transform:translateY(80px) scale(.96)}70%{transform:translateY(-3px) scale(1.01)}100%{transform:translateY(0) scale(1)}}
+.reaction-pop{position:fixed;pointer-events:none;font-size:22px;z-index:120;animation:floatReaction .9s ease-out forwards}
+@keyframes floatReaction{0%{opacity:0;transform:translateY(8px) scale(.7)}15%{opacity:1}100%{opacity:0;transform:translateY(-60px) scale(1.2)}}
+.club.joined{background:#282033;color:#fff;box-shadow:0 0 0 1px var(--accent) inset,0 0 20px rgba(155,124,255,.12)}
+.responseBox{margin-top:10px;padding:10px;border:1px solid #303039;background:#111114;border-radius:11px;display:none}
+.responseBox.open{display:block;animation:postIn .2s ease}
+.responseBox input{width:100%;background:#1a1a1e;border:1px solid #303038;border-radius:9px;padding:9px;outline:none}
+.postActions{display:flex;gap:6px;margin-top:8px}
+.statBtn{background:transparent;border:0;color:#96969f;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;cursor:pointer;font:inherit;font-size:13px}
+.statBtn:hover{background:#242429;color:#fff}
+.statBtn.liked{color:#ff6fae}
+.statBtn.liked:hover{background:#2a1c22}
+.statBtn.reshared{color:#63e6a5}
+.statBtn.reshared:hover{background:#1a2620}
+.commentBox{display:none;gap:8px;margin-top:9px}
+.commentBox.open{display:flex}
+.commentBox input{flex:1;background:#101012;border:1px solid #303038;border-radius:9px;padding:9px 11px;outline:none;color:inherit;font:inherit}
+.commentBox button{border:0;background:var(--accent);color:#fff;border-radius:9px;padding:0 14px;font-weight:700;cursor:pointer}
+.postComments{margin-top:8px;display:grid;gap:10px;padding-left:14px;border-left:1px solid #232328}
+.postComments .c b{color:#fff;margin-right:5px}
+.commentHead{font-size:13px;color:#c8c8cf}
+.postComments .postActions{margin-top:4px}
+.postComments .statBtn{padding:3px 8px;font-size:12px}
+.postComments .commentBox{margin-top:6px}
+.chatWindow{display:none;margin-top:12px;border-top:1px solid #29292e;padding-top:12px}
+.chatWindow.open{display:block;animation:postIn .25s ease}
+.chatMsg{padding:8px 10px;background:#1e1e22;border-radius:10px;margin:6px 0}
+.clubPanel{display:none;margin-top:12px}
+.clubPanel.open{display:block;animation:postIn .25s ease}
+.clubHero{padding:16px;border-radius:14px;background:linear-gradient(135deg,#28213b,#17171a);border:1px solid #3a3249}
+@media(max-width:700px){.modalBox{animation:mobileSheet .28s cubic-bezier(.2,.8,.2,1)}@keyframes mobileSheet{from{transform:translateY(100%)}to{transform:none}}}
+</style>
+
+<style id="club-discord-ui">
+.clubWorkspace{position:fixed;inset:0;z-index:90;background:#08080a;display:none;opacity:0;transition:opacity .22s ease}
+.clubWorkspace.open{display:block;opacity:1}
+.clubShell{height:100%;display:grid;grid-template-columns:72px 250px minmax(0,1fr) 230px;background:#17171b;color:#e8e8eb}
+.clubServers{background:#0d0d10;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:9px}
+.serverHome,.server{border:0;width:48px;height:48px;border-radius:15px;background:#202025;color:#eee;font-weight:900;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.serverHome{background:linear-gradient(145deg,#9b7cff,#5e48a8);font-size:11px}
+.server:hover,.server.active{border-radius:12px;background:#9b7cff;transform:translateY(-1px)}
+.server i{width:12px;height:12px;border-radius:50%;background:#9b7cff;box-shadow:0 0 0 5px rgba(155,124,255,.12)}
+.server:nth-of-type(4) i{background:#63e6a5}.server:nth-of-type(5) i{background:#ff9d7a}
+.serverDivider{height:1px;width:32px;background:#2e2e35;margin:2px}
+.server.add{color:#63e6a5;font-size:22px}
+.clubChannels{background:#111115;display:flex;flex-direction:column;min-width:0;border-right:1px solid #0b0b0d}
+.clubNameRow{height:64px;padding:0 15px;border-bottom:1px solid #28282d;display:flex;align-items:center;justify-content:space-between}
+.clubNameRow b{display:block;font-size:15px}.clubNameRow small{color:#7f8089;font-size:11px}
+.iconBtn{border:0;background:transparent;color:#aaaab2;border-radius:7px;width:32px;height:32px;cursor:pointer}.iconBtn:hover{background:#29292f;color:#fff}
+.channelSection{display:flex;align-items:center;justify-content:space-between;color:#777983;font-size:10px;font-weight:800;letter-spacing:.06em;padding:18px 12px 6px}
+.channelSection button{border:0;background:transparent;color:#898991;font-size:18px;cursor:pointer}
+.channel{border:0;background:transparent;color:#898a93;text-align:left;margin:1px 8px;padding:9px 10px;border-radius:7px;font-size:14px;display:flex;gap:8px;align-items:center;cursor:pointer}
+.channel:hover{background:#24242a;color:#ddd}.channel.active{background:#34343b;color:#fff;font-weight:650}
+.channel span{overflow:hidden;text-overflow:ellipsis}.voiceChannel{font-size:13px}
+.voiceChannel:hover{color:#ddd}
+.clubUser{margin-top:auto;background:#0d0d10;padding:9px 10px;display:flex;align-items:center;gap:8px;border-top:1px solid #25252a}
+.miniAvatar,.memberAvatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#9b7cff;color:#fff;font-weight:800;flex:none}
+.clubUser>div:nth-child(2){min-width:0;flex:1}.clubUser b{display:block;font-size:12px}.clubUser small{display:block;color:#63e6a5;font-size:10px}
+.clubChat{display:flex;flex-direction:column;min-width:0;background:#1a1a1e}
+.clubChatHead{height:64px;border-bottom:1px solid #2b2b30;padding:0 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.clubChatHead h2{font-size:16px;margin:0}.clubChatHead p{font-size:11px;color:#7f8088;margin:2px 0 0}.clubHeadActions{display:flex;gap:2px}
+.clubMessages{flex:1;overflow:auto;padding:18px 20px 10px}
+.clubWelcome{padding:18px 0 22px;border-bottom:1px solid #303036;margin-bottom:10px}
+.clubWelcome .hash{font-size:38px;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#292930;color:#aaa}
+.clubWelcome h1{font-size:20px;margin:10px 0 3px}.clubWelcome p{margin:0;color:#92939c;font-size:13px}
+.clubMsg{display:flex;gap:11px;padding:7px 5px;border-radius:7px;animation:postIn .22s ease}
+.clubMsg:hover{background:#202025}.clubMsgAvatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#9b7cff,#3a2b60);display:grid;place-items:center;font-weight:800;flex:none}
+.clubMsgBody{min-width:0}.clubMsgMeta{display:flex;align-items:baseline;gap:8px}.clubMsgMeta b{font-size:13px}.clubMsgMeta time{font-size:10px;color:#686971}.clubMsgBody p{margin:2px 0;color:#d0d0d4;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.clubComposer{margin:8px 20px 20px;background:#27272c;border-radius:9px;display:flex;align-items:center;padding:0 8px;min-height:46px}
+.clubComposer input{flex:1;background:transparent;border:0;outline:0;color:#fff;padding:12px 9px}.clubComposer input::placeholder{color:#74757d}
+.composerPlus,.composerAction,.sendClubMessage{border:0;background:transparent;color:#999aa3;cursor:pointer;height:34px;border-radius:7px}.composerPlus{font-size:22px;width:30px}.composerAction{font-size:10px;font-weight:800;padding:0 8px}.sendClubMessage{color:#9b7cff;font-size:18px;width:34px}.composerPlus:hover,.composerAction:hover,.sendClubMessage:hover{background:#35353c;color:#fff}
+.clubMembers{background:#111115;border-left:1px solid #0d0d10;padding:18px 12px;overflow:auto}
+.memberTitle{font-size:10px;font-weight:800;color:#74757e;margin:4px 6px 12px}.member{display:flex;align-items:center;gap:9px;padding:7px 6px;border-radius:7px}.member:hover{background:#222228}.member>div:nth-child(2){min-width:0}.member b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.member small{display:block;color:#72737c;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.member>span{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#63e6a5}
+.a2{background:#435b86}.a3{background:#9b6658}.a4{background:#6c8494}.a5{background:#9b477d}
+@media(max-width:900px){.clubShell{grid-template-columns:64px 220px minmax(0,1fr)}.clubMembers{display:none}}
+@media(max-width:600px){.clubShell{grid-template-columns:1fr}.clubServers,.clubChannels{display:none}.clubChatHead{height:58px;padding:0 12px}.clubMessages{padding:12px}.clubComposer{margin:7px 10px 10px}.clubChatHead p{display:none}}
+</style>
+
+<style id="club-v5-inline">
+.clubWorkspace.clubInline{
+  position:relative; inset:auto; z-index:auto; display:none; opacity:1;
+  background:transparent; color:var(--text);
+}
+.clubWorkspace.clubInline.open{display:block;animation:postIn .25s ease}
+.clubInlineTop{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin-bottom:12px;
+}
+.clubInlineTop h2{margin:2px 0 0;font-size:22px}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+.clubPicker{
+  display:flex;gap:7px;overflow:auto;padding:2px 1px 10px;
+  scrollbar-width:none;
+}
+.clubPicker::-webkit-scrollbar{display:none}
+.clubPick{
+  flex:none;border:1px solid var(--line);background:var(--panel);
+  color:var(--muted);border-radius:999px;padding:8px 12px;
+  display:flex;align-items:center;gap:7px;transition:.18s;
+}
+.clubPick:hover{color:var(--text);border-color:#45404f;transform:translateY(-1px)}
+.clubPick.active{color:#fff;background:#25212e;border-color:rgba(155,124,255,.55);box-shadow:0 0 0 1px rgba(155,124,255,.08) inset}
+.clubPick i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(155,124,255,.1)}
+.clubPick.add{font-size:18px;padding:5px 12px;color:var(--good)}
+.clubInlineCard{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;box-shadow:0 12px 35px rgba(0,0,0,.12);
+}
+.clubInlineHeader{
+  min-height:54px;padding:7px 12px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.clubChannelsInline{display:flex;gap:4px;overflow:auto;scrollbar-width:none}
+.clubChannelsInline::-webkit-scrollbar{display:none}
+.clubChannelsInline .channel{
+  margin:0;padding:7px 9px;border-radius:8px;white-space:nowrap;
+  color:var(--muted);font-size:13px;
+}
+.clubChannelsInline .channel:hover{background:#222126;color:#eee}
+.clubChannelsInline .channel.active{background:#292532;color:#fff}
+.clubInlineActions{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.clubTopic{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.clubTopic .topicHash{
+  width:30px;height:30px;border-radius:9px;background:#28252e;
+  display:grid;place-items:center;color:#aaa;font-weight:800
+}
+.clubTopic b{font-size:13px}
+.clubTopic p{margin:2px 0 0;color:var(--muted);font-size:11px}
+.clubInline .clubMessages{
+  min-height:330px;max-height:52vh;padding:12px 16px;background:transparent;
+}
+.clubInline .clubWelcome{padding:12px 0 16px}
+.clubInline .clubWelcome .hash{width:46px;height:46px;font-size:25px}
+.clubInline .clubWelcome h1{font-size:17px}
+.clubInline .clubMsg{padding:7px 5px}
+.clubInline .clubMemberStrip{
+  display:flex;align-items:center;gap:6px;padding:8px 12px;
+  border-top:1px solid var(--line);overflow:auto;scrollbar-width:none;
+}
+.clubInline .clubMemberStrip::-webkit-scrollbar{display:none}
+.memberPill{
+  flex:none;padding:5px 8px;border-radius:999px;background:#202025;
+  color:#c6c6ca;font-size:11px;display:flex;align-items:center;gap:5px
+}
+.memberDot{width:6px;height:6px;border-radius:50%;background:var(--good)}
+.clubInline .clubComposer{margin:8px 10px 10px;background:#202024;border:1px solid #2c2c32}
+.clubInline .clubComposer:focus-within{border-color:#484052;box-shadow:0 0 0 3px rgba(155,124,255,.06)}
+@media(max-width:700px){
+  .clubInlineTop{align-items:flex-start}
+  .clubInlineTop .btn{font-size:12px;padding:7px 9px}
+  .clubInlineActions .muted{display:none}
+  .clubInline .clubMessages{min-height:300px;max-height:none}
+}
+</style>
+
+<style id="club-v5-blank-fix">
+/* Blank-screen safety fixes */
+body{min-height:100vh;background:var(--bg,#0d0d0f);color:var(--text,#eee)}
+.app,.shell,.main,.content,main{visibility:visible!important;opacity:1!important}
+.clubWorkspace.clubInline{display:none!important;visibility:visible!important}
+.clubWorkspace.clubInline.open{display:block!important}
+#discoverView,#feed{visibility:visible}
+.hide{display:none!important}
+</style>
+
+<style id="club-v7-embedded">
+#discoverView{min-height:0}
+#discoverView .clubWorkspace.clubInline{
+ position:relative!important;inset:auto!important;z-index:auto!important;
+ width:100%;background:transparent;opacity:1!important;
+}
+#discoverView .clubWorkspace.clubInline.open{display:block!important}
+#discoverView .clubWorkspace.clubInline:not(.open){display:none!important}
+#discoverView .clubInlineCard{width:100%}
+.discoverClubs{display:flex;gap:7px;margin-top:14px;overflow:auto;scrollbar-width:none}
+.discoverClubs::-webkit-scrollbar{display:none}
+.discoverClub{border:1px solid var(--line);background:#1a1a1e;color:var(--muted);border-radius:999px;padding:7px 11px;display:flex;align-items:center;gap:7px;white-space:nowrap;cursor:pointer}
+.discoverClub:hover{color:#fff;border-color:#403b49}
+.discoverClub.active{background:#272230;color:#fff;border-color:rgba(155,124,255,.55)}
+.discoverClub i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+</style>
+
+<style id="club-v8-stability">
+#discoverView{min-height:0}
+#discoverView.hide{display:none!important}
+#clubWorkspace.clubInline:not(.open){display:none!important}
+#clubWorkspace.clubInline.open{display:block!important;position:relative!important;inset:auto!important}
+#feed{min-height:120px}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}
+ .sidebar,.rightbar{display:none}
+ main{width:100%;min-width:0}
+ #discoverView{padding:12px}
+ .clubInlineCard{min-width:0}
+ .clubInlineHeader{gap:8px}
+ .clubChannelsInline{overflow:auto}
+ .clubChannelsInline .channel{white-space:nowrap}
+}
+</style>
+
+<style id="club-v9-post-poll">
+.composeArea textarea,.composeArea input,.composeArea select,
+#postModal textarea,#postModal input,#postModal select{
+  color:#f5f5f7!important;
+  caret-color:#fff;
+}
+.composeArea textarea::placeholder,.composeArea input::placeholder{color:#74757d!important}
+.pollBuilder{display:grid;gap:10px}
+.pollBuilder .pollOptionRow{display:flex;gap:8px;align-items:center}
+.pollBuilder .pollOptionRow input{margin:0}
+.pollRemove{width:38px;height:38px;border:1px solid #303038;background:#1b1b1f;border-radius:10px;color:#aaa}
+.pollAdd{border:1px dashed #44444d;background:transparent;color:#aaa;border-radius:10px;padding:9px;cursor:pointer}
+.pollCard{margin-top:12px;padding:14px;border:1px solid #303038;background:#151518;border-radius:14px}
+.pollCard h3{margin:0 0 10px;font-size:16px}
+.pollOption{width:100%;text-align:left;border:1px solid #34343c;background:#1b1b20;color:#f4f4f6;border-radius:10px;padding:10px 12px;margin-top:7px;position:relative;overflow:hidden}
+.pollOption .pollFill{position:absolute;inset:0 auto 0 0;width:0;background:rgba(155,124,255,.18);transition:width .3s ease}
+.pollOption .pollLabel{position:relative;display:flex;justify-content:space-between;gap:10px}
+.pollOption.voted{border-color:#9b7cff}
+.pollMeta{margin-top:9px;font-size:11px;color:#777983}
+.clubPollMessage{display:flex;gap:10px;padding:7px 0}
+.clubPollMessage .clubMsgBody{flex:1;min-width:0}
+.clubPollMessage .pollCard{margin-top:6px}
+.clubPollButton{border:0;background:transparent;color:#aaa;cursor:pointer}
+.clubPollButton:hover{color:#fff}
+</style>
+</head>
+<body>
+<div style="margin-top:8px;color:#96969f">Loading your space…</div></div>
+</div>
+
+<div class="app">
+<aside class="sidebar">
+ <div class="logo">CL<b>*</b>B</div>
+ <div class="me"><div class="avatar" id="sideAvatar">R</div><div><b id="sideName">rajson</b><small>● online</small></div></div>
+ <div class="nav">
+  <button class="active" data-view="profile">⌂ <span>My Space</span></button>
+  <button id="sidebarFeed">◎ <span>Feed</span></button>
+  <button id="sidebarClubs">⌗ <span>Clubs</span></button>
+  <button id="sidebarPost">＋ <span>Post</span></button>
+  <button data-view="messages">✉ <span>Messages</span></button>
+  <button data-view="notifications">● <span>Notifications</span></button>
+ </div>
+ <div class="sideTitle">Clubs</div>
+ <div class="club" data-club="Design Club"><i></i><span>Design Club</span></div>
+<div class="club" data-club="Late Night"><i style="background:#63e6a5"></i><span>Late Night</span></div>
+<div class="club" data-club="Music Lab"><i style="background:#ff9d7a"></i><span>Music Lab</span></div>
+ <div class="sideTitle">Your stuff</div>
+ <div class="nav"><button id="studioBtn">✦ <span>Profile Studio</span></button><button id="friendsBtn">♡ <span>Following</span></button></div>
+</aside>
+
+<main class="main">
+<header class="topbar"><input id="search" class="search" placeholder="Search people, posts, clubs…"><div class="topActions"><button class="btn" id="desktopPost">＋ Post</button><button class="btn" id="bellBtn">●</button></div></header>
+<div class="content">
+
+<section id="profileView">
+ <div class="hero">
+  <div class="banner" id="banner"></div>
+  <div class="profileHead">
+   <div class="bigAvatar" id="bigAvatar">R</div>
+   <div class="profileInfo"><h1 id="profileName">Rajson</h1><div class="handle">@rajson · <span class="online"></span> online</div></div>
+   <div class="profileActions"><button class="btn" id="editProfile">Edit profile</button><button class="primary" id="share">Share</button></div>
+  </div>
+  <div class="bio" id="bio">Building little corners of the internet. Design, music, games, weird web experiments & whatever I’m obsessed with this week.<div class="tags" id="profileTags"><span class="tag">✦ designer</span><span class="tag">web tinkerer</span><span class="tag">music</span></div></div>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>Posts <span class="muted">· 128</span></h3><div id="myPosts">
+   <article class="post"><div class="mini">R</div><div><b>rajson</b><span class="muted"> · 2h</span><p>what if social media felt like <i>your own little website</i> again?</p><div class="tags"><span class="tag">#cl*b</span><span class="tag">#webcore</span></div></div></article>
+   <article class="post"><div class="mini">R</div><div><b>rajson</b><span class="muted"> · yesterday</span><p>new profile theme unlocked ✦</p></div></article>
+  </div></div>
+  <div class="card"><h3>My widgets <button class="btn" style="float:right;padding:5px 8px;font-size:11px" id="editWidgets">Edit</button></h3>
+   <div class="widgetGrid" id="widgetGrid">
+    <div class="widget"><span class="muted">Mood</span><b data-widget="mood">♡ dreamy</b><div class="bar"><i></i></div></div>
+    <div class="widget"><span class="muted">Currently</span><b data-widget="music">♪ Pink + White</b></div>
+    <div class="widget"><span class="muted">Streak</span><b data-widget="streak">14 days</b></div>
+    <div class="widget"><span class="muted">Visitors</span><b data-widget="visitors">2,481</b></div>
+   </div>
+  </div>
+  <div class="card"><h3>Guestbook</h3><div class="post"><div class="mini">J</div><div><b>jules</b><p>your new theme is so good omg</p><span class="muted">♡ 12</span></div></div><div class="post"><div class="mini">M</div><div><b>mika</b><p>drop the playlist!!</p><span class="muted">♡ 8</span></div></div></div>
+  <div class="card"><h3>People I orbit</h3><div style="display:flex;gap:8px"><div class="mini">A</div><div class="mini">J</div><div class="mini">M</div><div class="mini">S</div></div><p class="muted">24 mutuals · 186 following</p></div>
+ </div>
+</section>
+
+<section id="discoverView" class="hide">
+ <div class="card" id="discoverHeader" style="margin-bottom:12px">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+  <div><h2 style="margin:0">Discover</h2><span class="muted">your little corner of the internet</span></div>
+  <button class="primary" id="discoverPost">＋ Create</button>
+ </div>
+ <div class="discoverClubs">
+  <button class="discoverClub active" data-discover-club="Design Club"><i></i>Design Club</button>
+  <button class="discoverClub" data-discover-club="Late Night"><i style="background:#63e6a5"></i>Late Night</button>
+  <button class="discoverClub" data-discover-club="Music Lab"><i style="background:#ff9d7a"></i>Music Lab</button>
+ </div>
+</div>
+ <div class="card" id="feedHeader" style="margin-bottom:12px">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+  <div><h2 style="margin:0">Feed</h2><span class="muted">what's everyone up to</span></div>
+  <button class="primary" id="feedPost">＋ Post</button>
+ </div>
+</div>
+ <div class="clubWorkspace clubInline" id="clubWorkspace" aria-hidden="true">
+  <div class="clubInlineTop">
+    <div>
+      <div class="eyebrow">CLUB</div>
+      <h2 id="clubWorkspaceName">Design Club</h2>
+      <p id="clubWorkspaceStatus" class="muted">37 online</p>
+    </div>
+    <button id="closeClub" class="btn">← Back to Discover</button>
+  </div>
+
+  <div class="clubPicker" aria-label="Clubs">
+    <button class="clubPick active" data-server="Design Club"><i></i>Design Club</button>
+    <button class="clubPick" data-server="Late Night"><i style="background:#63e6a5"></i>Late Night</button>
+    <button class="clubPick" data-server="Music Lab"><i style="background:#ff9d7a"></i>Music Lab</button>
+    <button class="clubPick add" title="Create a club">＋</button>
+  </div>
+
+  <div class="clubInlineCard">
+    <div class="clubInlineHeader">
+      <div class="clubChannelsInline">
+        <button class="channel active" data-channel="general"># general</button>
+        <button class="channel" data-channel="introductions"># introductions</button>
+        <button class="channel" data-channel="showcase"># showcase</button>
+      </div>
+      <div class="clubInlineActions">
+        <span class="muted" id="clubInlineMembers">5 members online</span>
+        <button class="iconBtn" id="clubSearchBtn" title="Search club">⌕</button>
+      </div>
+    </div>
+
+    <div class="clubTopic">
+      <span class="topicHash">#</span>
+      <div>
+        <b id="clubChannelTitle"># general</b>
+        <p id="clubChannelTopic">A place to hang out and talk.</p>
+      </div>
+    </div>
+
+    <div class="clubMessages" id="clubMessages"></div>
+
+    <div class="clubMemberStrip">
+      <span class="muted">Online</span>
+      <span class="memberPill"><span class="memberDot"></span>Jane</span>
+      <span class="memberPill"><span class="memberDot"></span>Adrian</span>
+      <span class="memberPill"><span class="memberDot"></span>Santos</span>
+      <span class="memberPill"><span class="memberDot"></span>Finn</span>
+      <span class="memberPill"><span class="memberDot"></span>Eve</span>
+    </div>
+
+    <form class="clubComposer" id="clubComposer">
+      <button type="button" class="composerPlus">＋</button>
+      <input id="clubMessageInput" autocomplete="off" placeholder="Message #general">
+      <button type="button" class="composerAction" id="clubPollButton">Poll</button><button type="button" class="composerAction">GIF</button>
+      <button type="submit" class="sendClubMessage">➤</button>
+    </form>
+  </div>
+ </div>
+
+ <div id="feed">
+  <article class="card" style="margin-bottom:12px"><div class="post unit" style="border:0;padding:0"><div class="mini">E</div><div style="flex:1"><b>eve</b><span class="muted"> · Design Club · 34m</span><p>made a tiny pixel garden for my profile 🌱</p><div style="height:190px;border-radius:14px;background:radial-gradient(circle at 30% 30%,#b9ffcc,#304a43 25%,#171a1c 70%);display:grid;place-items:center;font-size:45px">✦ ✿ ✦</div><div class="tags"><span class="tag">#pixelart</span><span class="tag">#profiles</span></div><div class="postActions"><button class="statBtn likeBtn">♡ <span>42</span></button><button class="statBtn reshareBtn">↻ <span>8</span></button><button class="statBtn commentBtn">💬 <span>6</span></button></div><div class="commentBox"><input class="commentInput" placeholder="Write a comment…"><button class="sendComment">Send</button></div><div class="postComments"></div></div></div></article>
+  <article class="card"><div class="post unit" style="border:0;padding:0"><div class="mini">K</div><div><b>kai</b><span class="muted"> · Music Lab · 1h</span><p>new track tonight. headphones recommended.</p><div class="widget"><b>♪ midnight demo</b><div class="bar"><i style="width:38%"></i></div><small class="muted">0:42 / 2:57</small></div><div class="postActions"><button class="statBtn likeBtn">♡ <span>18</span></button><button class="statBtn reshareBtn">↻ <span>3</span></button><button class="statBtn commentBtn">💬 <span>2</span></button></div><div class="commentBox"><input class="commentInput" placeholder="Write a comment…"><button class="sendComment">Send</button></div><div class="postComments"></div></div></div></article>
+ </div>
+</section>
+
+<section id="messagesView" class="hide"><div class="card"><h2>Messages</h2><p class="muted">Private conversations.</p>
+<div class="notice"><b>Jane Davidson</b><p>you: “we should build that playlist.”</p><button class="primary openChat" data-person="Jane Davidson">Open chat</button>
+<div class="chatWindow"><div class="chatMsg"><b>Jane:</b> we should build that playlist.</div><div class="chatMsg"><b>You:</b> absolutely ✦</div><input class="chatInput" placeholder="Message Jane…"><button class="primary sendChat" style="margin-top:7px">Send</button></div></div>
+<div class="notice"><b>Adrian Ward</b><p>sent you a profile reaction ✦</p><button class="btn openChat" data-person="Adrian Ward">Reply</button>
+<div class="chatWindow"><div class="chatMsg"><b>Adrian:</b> your profile looks great.</div><input class="chatInput" placeholder="Message Adrian…"><button class="primary sendChat" style="margin-top:7px">Send</button></div></div>
+</div></section>
+<section id="notificationsView" class="hide"><div class="card"><h2>Notifications</h2>
+<div class="notice" data-notification="reminder"><b>Boyd Larkin</b><p>sent you a reminder · 2h ago</p>
+<button class="btn ignoreBtn">Ignore</button> <button class="primary respondBtn">Respond</button>
+<div class="responseBox"><input class="responseInput" placeholder="Write a response…"><button class="primary sendResponse" style="margin-top:7px">Send response</button></div></div>
+<div class="notice"><b>Josh Krajcik</b><p>changed <b>Design Project</b> → <span style="color:var(--accent)">Completed</span></p><button class="btn messageBtn" data-person="Josh Krajcik">Message Josh</button></div>
+<div class="notice"><b>Santos Kling</b><p>left a comment on <b>Strategy 2022</b></p><button class="btn messageBtn" data-person="Santos Kling">Reply to Santos</button></div>
+</div></section>
+
+<section id="followingView" class="hide"><div class="card"><h2>Following</h2><p class="muted">People and clubs in your orbit.</p>
+<div class="notice"><b>Adrian Ward</b><p class="muted">@adrianward · 4.8k visitors</p><button class="btn" onclick="toast('Unfollowed Adrian')">Following ✓</button></div>
+<div class="notice"><b>Design Club</b><p>37 people online</p><button class="primary clubAction" data-club="Design Club">Join</button></div>
+<div id="clubPanel" class="clubPanel"></div></div></section>
+
+</div></main>
+
+<aside class="right"><h3>Now on CL*B</h3><div class="notice"><b>● Design Club</b><p>37 people are hanging out right now.</p><button class="btn clubAction" data-club="Design Club">Join room →</button></div><div class="notice"><b>✦ Profile of the day</b><p><strong>Adrian Ward</strong><br><span class="muted">@adrianward · 4.8k visitors</span></p><button class="btn" onclick="toast('Opening profile')">View profile</button></div><h3>Your orbit</h3><div class="notice"><p>♢ 6 friends posted</p><p>✦ 3 new guestbook notes</p><p>♡ 12 people reacted to you</p></div></aside>
+</div>
+
+<nav class="mobileNav">
+ <button class="active" data-view="profile"><b>⌂</b>Home</button>
+ <button id="mobileFeed"><b>◎</b>Feed</button>
+ <button id="mobileClubs"><b>⌗</b>Clubs</button>
+ <button class="make" id="mobilePost"><b>＋</b>Post</button>
+ <button data-view="messages"><b>✉</b>Inbox</button>
+ <button data-view="notifications"><b>●</b>Alerts</button>
+</nav>
+
+<!-- POST COMPOSER -->
+<div class="modal" id="postModal"><div class="modalBox">
+ <div class="modalHead"><h2>Create a post</h2><button class="close" onclick="closeModal('postModal')">×</button></div>
+ <div class="typeTabs" id="postTypes">
+  <button class="active" data-type="text">Text</button><button data-type="photo">Photo</button><button data-type="quote">Quote</button><button data-type="link">Link</button><button data-type="chat">Chat</button><button data-type="poll">Poll</button>
+ </div>
+ <div class="composeArea" id="composeArea"></div>
+ <div class="modalFoot"><button class="btn" onclick="closeModal('postModal')">Cancel</button><button class="primary" id="publish">Publish</button></div>
+</div></div>
+
+
+<!-- POLL CREATOR -->
+<div class="modal" id="pollModal">
+ <div class="modalBox">
+  <div class="modalHead">
+   <div><h2>Create a poll</h2><span class="muted" id="pollModalContext">Ask your corner of CL*B.</span></div>
+   <button class="close" onclick="closeModal('pollModal')">×</button>
+  </div>
+  <div class="pollBuilder">
+   <div class="field"><label>Question</label><input id="pollQuestion" placeholder="What should we do next?"></div>
+   <div class="field"><label>Options</label>
+    <div id="pollOptions">
+     <div class="pollOptionRow"><input class="pollOptionInput" placeholder="Option 1"><button type="button" class="pollRemove">×</button></div>
+     <div class="pollOptionRow"><input class="pollOptionInput" placeholder="Option 2"><button type="button" class="pollRemove">×</button></div>
+    </div>
+    <button type="button" class="pollAdd" id="pollAddOption">＋ Add option</button>
+   </div>
+  </div>
+  <div class="modalFoot"><button class="btn" onclick="closeModal('pollModal')">Cancel</button><button class="primary" id="createPoll">Create poll</button></div>
+ </div>
+</div>
+
+<!-- PROFILE STUDIO -->
+<div class="modal" id="studioModal"><div class="modalBox">
+ <div class="modalHead"><div><h2>Profile Studio</h2><span class="muted">Make your page feel like yours.</span></div><button class="close" onclick="closeModal('studioModal')">×</button></div>
+ <div class="studioGrid">
+  <div class="field"><label>Display name</label><input id="nameInput" value="Rajson"></div>
+  <div class="field"><label>Username</label><input value="@rajson" disabled></div>
+  <div class="field full"><label>Bio</label><textarea id="bioInput">Building little corners of the internet. Design, music, games, weird web experiments & whatever I’m obsessed with this week.</textarea></div>
+  <div class="field"><label>Profile picture</label><div class="uploadRow"><input id="avatarUpload" type="file" accept="image/*"></div></div>
+  <div class="field"><label>Accent color</label><input id="accentInput" type="color" value="#9b7cff" style="height:40px"></div>
+  <div class="field full"><label>Banner image</label><div class="bannerPreview" id="bannerPreview"></div><input id="bannerUpload" type="file" accept="image/*"></div>
+  <div class="field"><label>Banner position</label><select><option>Center</option><option>Top</option><option>Bottom</option></select></div>
+  <div class="field"><label>Profile visibility</label><select><option>Everyone</option><option>Followers</option><option>Only me</option></select></div>
+ </div>
+ <div class="modalFoot"><button class="btn" onclick="closeModal('studioModal')">Cancel</button><button class="primary" id="saveProfile">Save profile</button></div>
+</div></div>
+
+<!-- WIDGET EDITOR -->
+<div class="modal" id="widgetModal"><div class="modalBox">
+ <div class="modalHead"><div><h2>Widget Studio</h2><span class="muted">Change the little modules on your page.</span></div><button class="close" onclick="closeModal('widgetModal')">×</button></div>
+ <div class="widgetEditor">
+  <div class="widgetEdit"><b>Mood</b><input data-w="mood" value="♡ dreamy"></div><div class="widgetEdit"><b>Currently</b><input data-w="music" value="♪ Pink + White"></div>
+  <div class="widgetEdit"><b>Streak</b><input data-w="streak" value="14 days"></div><div class="widgetEdit"><b>Visitors</b><input data-w="visitors" value="2,481"></div>
+ </div>
+ <div style="margin-top:12px"><label class="check"><input type="checkbox" checked> Show widgets publicly</label></div>
+ <div class="modalFoot"><button class="btn" onclick="closeModal('widgetModal')">Cancel</button><button class="primary" id="saveWidgets">Save widgets</button></div>
+</div></div>
+
+
+</div>
+<div class="toast" id="toastBox"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const views={profile:$('#profileView'),discover:$('#discoverView'),messages:$('#messagesView'),notifications:$('#notificationsView'),following:$('#followingView')};
+function setDiscoverMode(mode){
+ const feed=$('#feed'),club=$('#clubWorkspace'),discoverHeader=$('#discoverHeader'),feedHeader=$('#feedHeader');
+ if(feed)feed.style.display=mode==='club'?'none':'';
+ if(club){
+   club.classList.toggle('open',mode==='club');
+   club.setAttribute('aria-hidden',mode==='club'?'false':'true');
+ }
+ if(discoverHeader)discoverHeader.style.display=mode==='club'?'':'none';
+ if(feedHeader)feedHeader.style.display=mode==='club'?'none':'';
+}
+function switchView(name){
+ Object.values(views).forEach(v=>{if(v)v.classList.add('hide')});
+ if(views[name])views[name].classList.remove('hide');
+ $$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+ if($('#sidebarFeed'))$('#sidebarFeed').classList.remove('active');
+ if($('#mobileFeed'))$('#mobileFeed').classList.remove('active');
+ if($('#sidebarClubs'))$('#sidebarClubs').classList.remove('active');
+ if($('#mobileClubs'))$('#mobileClubs').classList.remove('active');
+ if(name==='discover')setDiscoverMode('feed');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+$$('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+if($('#friendsBtn'))$('#friendsBtn').onclick=()=>switchView('following');
+if($('#bellBtn'))$('#bellBtn').onclick=()=>switchView('notifications');
+
+function openModal(id){$('#'+id).classList.add('open')}
+function closeModal(id){$('#'+id).classList.remove('open')}
+function toast(msg='Saved ✦'){let t=$('#toastBox');t.textContent=msg;t.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),1800)}
+
+const defaultBanner='radial-gradient(circle at 20% 10%,#c08cff 0,#6a45b7 27%,#20132f 65%,#101012 100%)';
+if($('#bannerPreview'))$('#bannerPreview').style.background=defaultBanner;
+if($('#studioBtn'))$('#studioBtn').onclick=()=>openModal('studioModal'); if($('#editProfile'))$('#editProfile').onclick=()=>openModal('studioModal');
+if($('#editWidgets'))$('#editWidgets').onclick=()=>openModal('widgetModal');
+
+let avatarData=null,bannerData=null;
+if($('#avatarUpload'))$('#avatarUpload').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{avatarData=r.result;$('#bigAvatar').innerHTML='<img src="'+avatarData+'">';$('#sideAvatar').innerHTML='<img src="'+avatarData+'">'};r.readAsDataURL(f)};
+if($('#bannerUpload'))$('#bannerUpload').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{bannerData=r.result;$('#bannerPreview').style.backgroundImage='url('+bannerData+')';$('#bannerPreview').style.backgroundSize='cover';$('#banner').style.backgroundImage='url('+bannerData+')';$('#banner').style.backgroundSize='cover'};r.readAsDataURL(f)};
+if($('#saveProfile'))$('#saveProfile').onclick=()=>{const n=$('#nameInput').value.trim()||'Rajson';$('#profileName').textContent=n;$('#sideName').textContent=n.toLowerCase();$('#bio').firstChild.textContent=$('#bioInput').value.trim()+' ';document.documentElement.style.setProperty('--accent',$('#accentInput').value);closeModal('studioModal');toast('Profile saved ✦')};
+
+if($('#saveWidgets'))$('#saveWidgets').onclick=()=>{$$('[data-w]').forEach(i=>{const target=document.querySelector('[data-widget="'+i.dataset.w+'"]');if(target)target.textContent=i.value});closeModal('widgetModal');toast('Widgets updated ✦')};
+
+let postType='text';
+function renderComposer(){
+ const a=$('#composeArea'); if(!a)return;
+ const common='<textarea id="postText" placeholder="Write something…"></textarea><div class="tags" style="margin-top:8px"><span class="tag">#addtags</span><span class="tag">#optional</span></div>';
+ if(postType==='text')a.innerHTML=common;
+ if(postType==='photo')a.innerHTML='<div class="fileDrop">Drop an image here or choose one<br><input id="postImage" type="file" accept="image/*"><div id="postPreview"></div></div><textarea id="postCaption" placeholder="Add a caption…" style="margin-top:10px"></textarea>';
+ if(postType==='quote')a.innerHTML='<textarea id="postText" class="quoteBox" placeholder="“Say something worth quoting…”"></textarea><input id="quoteSource" placeholder="Source / author (optional)">';
+ if(postType==='link')a.innerHTML='<input id="linkUrl" placeholder="https://example.com"><textarea id="postText" placeholder="Write a caption…"></textarea>';
+ if(postType==='chat')a.innerHTML='<input id="chatTitle" placeholder="Conversation title"><textarea id="postText" placeholder="Person: message\\nPerson: reply"></textarea>';
+ if(postType==='poll')a.innerHTML='<div class="pollBuilder"><div class="field"><label>Question</label><input id="postPollQuestion" placeholder="What do you want people to vote on?"></div><div class="field"><label>Options</label><div id="postPollOptions"><div class="pollOptionRow"><input class="postPollOption" placeholder="Option 1"><button type="button" class="pollRemove">×</button></div><div class="pollOptionRow"><input class="postPollOption" placeholder="Option 2"><button type="button" class="pollRemove">×</button></div></div><button type="button" class="pollAdd" id="postPollAdd">＋ Add option</button></div></div>';
+ const img=$('#postImage');
+ if(img)img.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>$('#postPreview').innerHTML='<img class="preview" src="'+r.result+'">';r.readAsDataURL(f)};
+ bindPollOptionControls($('#postPollOptions'));
+}
+function bindPollOptionControls(container){
+ if(!container)return;
+ const refresh=()=>container.querySelectorAll('.pollOptionRow').forEach((row,i)=>{
+   const input=row.querySelector('input'); if(input)input.placeholder='Option '+(i+1);
+ });
+ container.querySelectorAll('.pollRemove').forEach(btn=>btn.onclick=()=>{
+   if(container.querySelectorAll('.pollOptionRow').length<=2)return toast('A poll needs at least 2 options');
+   btn.closest('.pollOptionRow').remove();refresh();
+ });
+ const add=container.parentElement?.querySelector('.pollAdd');
+ if(add)add.onclick=()=>{
+   if(container.querySelectorAll('.pollOptionRow').length>=6)return toast('Polls can have up to 6 options');
+   const row=document.createElement('div');row.className='pollOptionRow';
+   row.innerHTML='<input class="pollOptionInput" placeholder="Option"><button type="button" class="pollRemove">×</button>';
+   container.appendChild(row);bindPollOptionControls(container);
+   row.querySelector('input')?.focus();
+ };
+}
+
+$$('#postTypes button').forEach(b=>b.onclick=()=>{$$('#postTypes button').forEach(x=>x.classList.remove('active'));b.classList.add('active');postType=b.dataset.type;renderComposer()});
+function openPost(){window.pollTarget='discover';openModal('postModal');renderComposer()}
+if($('#desktopPost'))$('#desktopPost').onclick=openPost;if($('#discoverPost'))$('#discoverPost').onclick=openPost;if($('#mobilePost'))$('#mobilePost').onclick=openPost;if($('#sidebarPost'))$('#sidebarPost').onclick=openPost;if($('#feedPost'))$('#feedPost').onclick=openPost;
+if($('#sidebarFeed'))$('#sidebarFeed').onclick=()=>{switchView('discover');setDiscoverMode('feed');$$('.discoverClub').forEach(x=>x.classList.remove('active'));$('#sidebarFeed').classList.add('active')};
+if($('#mobileFeed'))$('#mobileFeed').onclick=()=>{switchView('discover');setDiscoverMode('feed');$$('.discoverClub').forEach(x=>x.classList.remove('active'));$('#mobileFeed').classList.add('active')};
+
+if($('#publish'))$('#publish').onclick=()=>{
+ let content='';
+ if(postType==='text'){const t=$('#postText')?.value.trim();if(!t)return toast('Write something first');content='<p>'+escapeHtml(t).replace(/\n/g,'<br>')+'</p>'}
+ if(postType==='photo'){const img=$('#postPreview img');if(!img)return toast('Choose an image first');content='<img class="postMedia" src="'+img.src+'"><p>'+escapeHtml($('#postCaption')?.value||'')+'</p>'}
+ if(postType==='quote'){const t=$('#postText')?.value.trim();if(!t)return toast('Add a quote');content='<p style="font-size:20px;font-weight:700">“'+escapeHtml(t)+'”</p><span class="muted">'+escapeHtml($('#quoteSource')?.value||'')+'</span>'}
+ if(postType==='link'){const u=$('#linkUrl')?.value.trim();if(!u)return toast('Add a link');content='<div class="widget"><b>↗ '+escapeHtml(u)+'</b></div><p>'+escapeHtml($('#postText')?.value||'')+'</p>'}
+ if(postType==='chat'){const t=$('#chatTitle')?.value.trim()||'Chat';content='<div class="widget"><b>'+escapeHtml(t)+'</b><p style="white-space:pre-wrap">'+escapeHtml($('#postText')?.value||'')+'</p></div>'}
+ if(postType==='poll'){
+   const q=$('#postPollQuestion')?.value.trim();
+   const opts=[...document.querySelectorAll('#postPollOptions .postPollOption')].map(x=>x.value.trim()).filter(Boolean);
+   if(!q)return toast('Add a poll question');
+   if(opts.length<2)return toast('Add at least 2 options');
+   content=buildPollMarkup(q,opts,'discover');
+ }
+ const article=document.createElement('article');article.className='post unit';
+ article.innerHTML='<div class="mini">'+escapeHtml(($('#profileName').textContent||'R')[0])+'</div><div style="flex:1"><b>'+escapeHtml($('#profileName').textContent||'Rajson')+'</b><span class="muted"> · just now</span>'+content+'<div class="postActions"><button class="statBtn likeBtn">♡ <span>0</span></button><button class="statBtn reshareBtn">↻ <span>0</span></button><button class="statBtn commentBtn">💬 <span>0</span></button></div><div class="commentBox"><input class="commentInput" placeholder="Write a comment…"><button class="sendComment">Send</button></div><div class="postComments"></div></div>';
+ const wrap=document.createElement('article');wrap.className='card';wrap.style.marginBottom='12px';wrap.appendChild(article);
+ const feed=$('#feed');if(feed)feed.prepend(wrap);
+ const myPosts=$('#myPosts');if(myPosts)myPosts.prepend(article.cloneNode(true));
+ closeModal('postModal');switchView('discover');toast(postType==='poll'?'Poll posted to Discover ✦':'Posted to CL*B ✦');
+}
+
+
+let pollSeq=Date.now();
+const pollState=new Map();
+
+function buildPollMarkup(question,options,context='discover'){
+ const id='poll_'+(++pollSeq);
+ pollState.set(id,{question,options:options.map(label=>({label,count:0})),total:0,voted:false});
+ return '<div class="pollCard" data-poll-id="'+id+'"><h3>'+escapeHtml(question)+'</h3>'+
+   options.map((o,n)=>'<button type="button" class="pollOption" data-poll-id="'+id+'" data-poll-index="'+n+'"><span class="pollFill"></span><span class="pollLabel"><span>'+escapeHtml(o)+'</span><b class="pollCount">0</b></span></button>').join('')+
+   '<div class="pollMeta">0 votes · tap an option to vote</div></div>';
+}
+
+function openClubPoll(){
+ const club=$('#clubWorkspaceName')?.textContent||'Design Club';
+ const context=$('#pollModalContext');if(context)context.textContent='Create a poll for '+club+' · #'+(($('[data-channel].active')?.dataset.channel)||'general');
+ const modal=$('#pollModal');if(modal)openModal('pollModal');
+ window.pollTarget='club';
+}
+
+if($('#clubPollButton'))$('#clubPollButton').onclick=openClubPoll;
+
+if($('#createPoll'))$('#createPoll').onclick=()=>{
+ const q=$('#pollQuestion')?.value.trim();
+ const opts=[...document.querySelectorAll('#pollOptions .pollOptionInput')].map(x=>x.value.trim()).filter(Boolean);
+ if(!q)return toast('Add a poll question');
+ if(opts.length<2)return toast('Add at least 2 options');
+ const club=$('#clubWorkspaceName')?.textContent||'Design Club';
+ const channel=$('[data-channel].active')?.dataset.channel||'general';
+ const markup=buildPollMarkup(q,opts,'club');
+ if(window.pollTarget==='club'){
+   const box=$('#clubMessages');
+   if(box){
+     const row=document.createElement('div');row.className='clubPollMessage';
+     row.innerHTML='<div class="clubMsgAvatar">R</div><div class="clubMsgBody"><div class="clubMsgMeta"><b>rajson</b><time>now</time></div>'+markup+'</div>';
+     box.appendChild(row);box.scrollTop=box.scrollHeight;
+   }
+   toast('Poll posted in #'+channel+' ✦');
+ }else toast('Poll created ✦');
+ closeModal('pollModal');
+ $('#pollQuestion').value='';
+ $('#pollOptions').innerHTML='<div class="pollOptionRow"><input class="pollOptionInput" placeholder="Option 1"><button type="button" class="pollRemove">×</button></div><div class="pollOptionRow"><input class="pollOptionInput" placeholder="Option 2"><button type="button" class="pollRemove">×</button></div>';
+ bindPollOptionControls($('#pollOptions'));
+};
+
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('.pollOption[data-poll-id]');
+ if(!btn)return;
+ const id=btn.dataset.pollId,index=Number(btn.dataset.pollIndex),state=pollState.get(id);
+ if(!state||state.voted)return;
+ state.voted=true;state.total++;state.options[index].count++;
+ const card=document.querySelector('.pollCard[data-poll-id="'+id+'"]');if(!card)return;
+ card.querySelectorAll('.pollOption').forEach((b,i)=>{
+   b.disabled=true;b.classList.toggle('voted',i===index);
+   const count=b.querySelector('.pollCount');if(count)count.textContent=state.options[i].count;
+   const fill=b.querySelector('.pollFill');if(fill)fill.style.width=(state.total?Math.round(state.options[i].count/state.total*100):0)+'%';
+ });
+ const meta=card.querySelector('.pollMeta');if(meta)meta.textContent=state.total+' vote'+(state.total===1?'':'s')+' · your vote is counted';
+ reactionFx('✓');
+});
+
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+if($('#share'))$('#share').onclick=()=>{navigator.clipboard?.writeText(location.href);toast('Profile link copied')};
+if($('#search'))$('#search').oninput=e=>{if(e.target.value.trim())toast('Searching “'+e.target.value+'”…')};
+if($('#composeArea'))renderComposer();
+
+
+if($('#discoverView') && $('#profileView') && $('#profileView').classList.contains('hide')){
+ switchView('discover');
+}
+
+/* CL*B v3 interaction layer */
+const clubData={
+ "Design Club":{desc:"UI, web design, layouts, profiles and tiny internet experiments.",people:"37 online",color:"#9b7cff"},
+ "Late Night":{desc:"After-hours conversations, random thoughts and 2AM ideas.",people:"19 online",color:"#63e6a5"},
+ "Music Lab":{desc:"Share tracks, demos, playlists and music discoveries.",people:"24 online",color:"#ff9d7a"}
+};
+let lastClub='Design Club';
+function reactionFx(text="✦"){
+ const e=document.createElement("div");e.className="reaction-pop";e.textContent=text;
+ e.style.left=(45+Math.random()*10)+"vw";e.style.top=(55+Math.random()*10)+"vh";document.body.appendChild(e);
+ setTimeout(()=>e.remove(),950);
+}
+function openClub(name){
+ lastClub=name;
+ const data=clubData[name]||clubData["Design Club"];
+ switchView('discover');
+ $('#clubWorkspaceName').textContent=name;
+ $('#clubWorkspaceStatus').textContent=data.people;
+ $('#clubChannelTitle').textContent='# general';
+ $('#clubChannelTopic').textContent=data.desc;
+ $('#clubMessageInput').placeholder='Message #general';
+ setDiscoverMode('club');
+ $$('.clubPick').forEach(s=>s.classList.toggle('active',s.dataset.server===name));
+ $$('.channel[data-channel]').forEach(x=>x.classList.toggle('active',x.dataset.channel==='general'));
+ renderClubMessages(name,'general');
+ reactionFx("✦");
+ if($('#sidebarClubs'))$('#sidebarClubs').classList.add('active');
+ if($('#mobileClubs'))$('#mobileClubs').classList.add('active');
+}
+if($('#sidebarClubs'))$('#sidebarClubs').onclick=()=>openClub(lastClub);
+if($('#mobileClubs'))$('#mobileClubs').onclick=()=>openClub(lastClub);
+
+
+$$('.clubPick[data-server]').forEach(el=>el.addEventListener('click',()=>{
+ const name=el.dataset.server;
+ $$('.clubPick[data-server]').forEach(x=>x.classList.remove('active'));
+ el.classList.add('active');
+ openClub(name);
+}));
+
+$$('.club[data-club]').forEach(el=>el.addEventListener('click',()=>{
+ const name=el.dataset.club;
+ $$('.club[data-club]').forEach(x=>x.classList.remove('joined'));
+ el.classList.add('joined');
+ openClub(name);
+}));
+$$('.clubAction').forEach(btn=>btn.addEventListener('click',()=>{
+ const name=btn.dataset.club||"Design Club";
+ btn.classList.toggle('joined');
+ const joined=btn.classList.contains('joined');
+ btn.textContent=joined?"Joined ✓":"Join";
+ toast(joined?"Joined "+name+" ✦":"Left "+name);
+ reactionFx(joined?"✦":"↩");
+ if(joined)openClub(name);
+}));
+
+$$('.discoverClub[data-discover-club]').forEach(btn=>btn.addEventListener('click',()=>{
+ $$('.discoverClub').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+ openClub(btn.dataset.discoverClub);
+}));
+document.querySelectorAll(".respondBtn").forEach(btn=>btn.addEventListener("click",()=>{
+ const box=btn.parentElement.querySelector(".responseBox"); box.classList.toggle("open");
+ if(box.classList.contains("open")) box.querySelector("input").focus();
+}));
+
+/* post like / reshare / comment — delegated so it works on posts added after load */
+document.addEventListener("click",e=>{
+ const like=e.target.closest(".likeBtn");
+ if(like){
+   const span=like.querySelector("span");
+   const liked=like.classList.toggle("liked");
+   let n=parseInt(span.textContent,10)||0;
+   span.textContent=liked?n+1:Math.max(0,n-1);
+   if(liked)reactionFx("♡");
+   return;
+ }
+ const reshare=e.target.closest(".reshareBtn");
+ if(reshare){
+   const span=reshare.querySelector("span");
+   const active=reshare.classList.toggle("reshared");
+   let n=parseInt(span.textContent,10)||0;
+   span.textContent=active?n+1:Math.max(0,n-1);
+   toast(active?"Reposted to your feed ✦":"Repost removed");
+   reactionFx("↻");
+   return;
+ }
+ const commentBtn=e.target.closest(".commentBtn");
+ if(commentBtn){
+   const box=commentBtn.closest(".unit")?.querySelector(".commentBox");
+   if(!box)return;
+   box.classList.toggle("open");
+   if(box.classList.contains("open"))box.querySelector(".commentInput")?.focus();
+   return;
+ }
+ const send=e.target.closest(".sendComment");
+ if(send){
+   const box=send.closest(".commentBox");
+   const input=box.querySelector(".commentInput");
+   const v=input.value.trim();
+   if(!v)return toast("Write a comment first");
+   const unit=box.closest(".unit");
+   const list=unit.querySelector(".postComments");
+   const c=document.createElement("div");c.className="c unit";
+   c.innerHTML='<div class="commentHead"><b>'+escapeHtml($('#profileName')?.textContent||"Rajson")+'</b>'+escapeHtml(v)+'</div>'
+     +'<div class="postActions"><button class="statBtn likeBtn">♡ <span>0</span></button><button class="statBtn reshareBtn">↻ <span>0</span></button><button class="statBtn commentBtn">💬 <span>0</span></button></div>'
+     +'<div class="commentBox"><input class="commentInput" placeholder="Write a reply…"><button class="sendComment">Send</button></div>'
+     +'<div class="postComments"></div>';
+   list?.appendChild(c);
+   const cSpan=unit.querySelector(".commentBtn span");
+   if(cSpan)cSpan.textContent=(parseInt(cSpan.textContent,10)||0)+1;
+   input.value="";
+   toast("Comment posted ✦");
+   reactionFx("💬");
+ }
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&e.target.classList.contains("commentInput")){
+   e.target.closest(".commentBox")?.querySelector(".sendComment")?.click();
+ }
+});
+
+document.querySelectorAll(".ignoreBtn").forEach(btn=>btn.addEventListener("click",()=>{
+ const n=btn.closest(".notice"); n.style.opacity=".45"; btn.disabled=true; btn.textContent="Ignored"; toast("Reminder ignored");
+}));
+document.querySelectorAll(".sendResponse").forEach(btn=>btn.addEventListener("click",()=>{
+ const box=btn.closest(".responseBox"), input=box.querySelector(".responseInput");
+ if(!input.value.trim()) return toast("Write a response first");
+ box.innerHTML='<span class="muted">✓ Response sent: </span><b>'+escapeHtml(input.value.trim())+'</b>';
+ toast("Response sent ✦"); reactionFx("♡");
+}));
+document.querySelectorAll(".openChat").forEach(btn=>btn.addEventListener("click",()=>{
+ const box=btn.closest(".notice").querySelector(".chatWindow"); box.classList.toggle("open");
+ if(box.classList.contains("open")) box.querySelector(".chatInput").focus();
+}));
+document.querySelectorAll(".sendChat").forEach(btn=>btn.addEventListener("click",()=>{
+ const box=btn.closest(".chatWindow"), input=box.querySelector(".chatInput");
+ if(!input.value.trim()) return toast("Write a message first");
+ const msg=document.createElement("div");msg.className="chatMsg";msg.innerHTML="<b>You:</b> "+escapeHtml(input.value.trim());
+ box.insertBefore(msg,input);input.value="";toast("Message sent ✦");reactionFx("✉");
+}));
+document.querySelectorAll(".messageBtn").forEach(btn=>btn.addEventListener("click",()=>{
+ switchView("messages");
+ setTimeout(()=>{
+   const target=[...document.querySelectorAll(".openChat")].find(x=>x.dataset.person===btn.dataset.person);
+   if(target){target.click();target.scrollIntoView({behavior:"smooth",block:"center"});}
+ },50);
+}));
+
+/* Make generic notification / message actions keyboard-safe too. */
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape") document.querySelectorAll(".modal.open").forEach(m=>m.classList.remove("open"));
+});
+
+/* Avoid stale broken references when elements are missing. */
+window.addEventListener("error",e=>{ if(/null|undefined/.test(e.message||"")) console.warn("CL*B handled UI warning:",e.message) });
+
+
+const clubSeed={
+ "Design Club":{
+  general:[
+   ["Jane Davidson","J","Welcome to Design Club! Share your work, ask questions, and hang out.","2m"],
+   ["Adrian Ward","A","Just finished a new profile concept. I’ll drop screenshots in #showcase.","1m"],
+   ["Santos Kling","S","The new widgets are looking really clean ✦","now"]
+  ],
+  introductions:[["Jane Davidson","J","Hi everyone! I’m Jane — mostly into interface design and tiny web experiments.","3m"]],
+  showcase:[["Adrian Ward","A","Dropping a new moodboard later today.","4m"]]
+ },
+ "Late Night":{
+  general:[["Eve Bennett","E","who else is still awake?","2m"],["Finn Foster","F","apparently all of us lol","1m"]],
+  introductions:[["Eve Bennett","E","Late night person reporting in 🌙","5m"]],
+  showcase:[["Finn Foster","F","Posting some night photography soon.","6m"]]
+ },
+ "Music Lab":{
+  general:[["Adrian Ward","A","new demo is up — feedback welcome","2m"],["Santos Kling","S","The bass on that one is wild.","1m"]],
+  introductions:[["Santos Kling","S","I make beats and collect weird synths.","7m"]],
+  showcase:[["Adrian Ward","A","midnight demo — 0:42 / 2:57","4m"]]
+ }
+};
+function escapeClub(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderClubMessages(name,channel){
+ const box=$('#clubMessages');if(!box)return;
+ const data=(clubSeed[name]&&clubSeed[name][channel])||[];
+ box.innerHTML='<div class="clubWelcome"><div class="hash">#</div><h1>Welcome to '+escapeClub(name)+'</h1><p>This is the beginning of the #'+escapeClub(channel)+' channel.</p></div>';
+ data.forEach(x=>appendClubMessage(x[0],x[1],x[2],x[3],false));
+ box.scrollTop=box.scrollHeight;
+}
+function appendClubMessage(user,initial,msg,time="now",scroll=true){
+ const box=$('#clubMessages');if(!box)return;
+ const row=document.createElement('div');row.className='clubMsg';
+ row.innerHTML='<div class="clubMsgAvatar">'+escapeClub(initial)+'</div><div class="clubMsgBody"><div class="clubMsgMeta"><b>'+escapeClub(user)+'</b><time>'+escapeClub(time)+'</time></div><p>'+escapeClub(msg)+'</p></div>';
+ box.appendChild(row);if(scroll)box.scrollTop=box.scrollHeight;
+}
+const closeClub=()=>{
+ setDiscoverMode('feed');
+ $$('.discoverClub').forEach(x=>x.classList.toggle('active',x.dataset.discoverClub==='Design Club'));
+};
+if($('#closeClub'))$('#closeClub').onclick=closeClub;
+
+$$('.channel[data-channel]').forEach(ch=>ch.onclick=()=>{
+ $$('.channel[data-channel]').forEach(x=>x.classList.remove('active'));ch.classList.add('active');
+ const name=$('#clubWorkspaceName').textContent || 'Design Club', channel=ch.dataset.channel;
+ $('#clubChannelTitle').textContent='# '+channel;
+ $('#clubChannelTopic').textContent=(clubData[name]||clubData["Design Club"]).desc;
+ $('#clubMessageInput').placeholder='Message #'+channel;
+ renderClubMessages(name,channel);
+});
+if($('#clubComposer'))$('#clubComposer').onsubmit=e=>{
+ e.preventDefault();const input=$('#clubMessageInput'),v=input.value.trim();
+ if(!v)return;
+ appendClubMessage('rajson','R',v,'now');input.value='';reactionFx('✦');
+};
+if($('#clubSearchBtn'))$('#clubSearchBtn').onclick=()=>{const v=prompt('Search this club');if(v)toast('Searching for “'+v+'”')};
+if($('#clubUserSettings'))$('#clubUserSettings').onclick=()=>toast('Club profile settings opened');
+$$('.clubPick.add').forEach(x=>x.onclick=()=>toast('Club creation is ready for the next build ✦'));
+</script>
+
+
+
+
+</body></html>
